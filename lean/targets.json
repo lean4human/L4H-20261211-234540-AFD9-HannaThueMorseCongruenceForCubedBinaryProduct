@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-234540-AFD9-HannaThueMorseCongruenceForCubedBinaryProduct",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Define the integers \\(a(n)\\) by\n\\[\nA(x)=\\sum_{n=0}^{\\infty}a(n)x^n=\\prod_{j=0}^{\\infty}(1-x^{2^j})^3.\n\\]\nLet \\(s_2(n)\\) count the ones in the binary expansion of \\(n\\). Set \\(t(n)=1+(s_2(n)\\bmod 2)\\), the Thue–Morse sequence with values one and two listed as OEIS A001285.\n\nProve that for every integer \\(n\\ge 0\\),\n\\[\na(3n)\\equiv t(n)\\pmod{3}.\n\\]",
+          "title": "Hanna’s Thue–Morse congruence for the cubed binary product",
+          "value": "It determines the residue modulo three of every coefficient whose degree is a multiple of three from the parity of the binary digit sum of the degree divided by three."
+        },
+        "zh": {
+          "statement": "用下式定义整数系数 \\(a(n)\\)：\n\\[\nA(x)=\\sum_{n=0}^{\\infty}a(n)x^n=\\prod_{j=0}^{\\infty}(1-x^{2^j})^3.\n\\]\n令 \\(s_2(n)\\) 为 \\(n\\) 的二进制展开中数字一的个数。设 \\(t(n)=1+(s_2(n)\\bmod 2)\\)，即 OEIS A001285 所列取值为一和二的图厄–莫尔斯数列。\n\n证明对每个整数 \\(n\\ge 0\\)，都有\n\\[\na(3n)\\equiv t(n)\\pmod{3}.\n\\]",
+          "title": "汉纳关于二幂乘积立方的图厄–莫尔斯同余猜想",
+          "value": "它由次数除以三所得整数的二进制数位和的奇偶性，确定每个三倍数次数的系数模三的余数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Paul D. Hanna"
+        ],
+        "locator": "First conjecture in the Comments section, in its second paragraph. See also the Offset section and the first two equations in the Formula section.",
+        "path": "README.md",
+        "prior_credit": "Paul D. Hanna proposed the congruence in the cited OEIS entry.",
+        "revision": "c4928e23a1a5ecaa70b964a4d4bb0ea1014ee32d",
+        "sha256": "96fb5ef42bbf7155564de3c9cd9a82da8f1fc9efcdcbc4b0bbf21f70a9ce963a"
+      },
+      "state": "preparing",
+      "target_digest": "45e210cf0eb56f63c2243b9d2895b5d64be31a5383adad7ad20d70131562addc"
+    }
+  }
 }
