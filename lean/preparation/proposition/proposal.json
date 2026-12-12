@@ -1,0 +1,93 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Define the integers \\(a(n)\\) by\n\\[\nA(x)=\\sum_{n=0}^{\\infty}a(n)x^n=\\prod_{j=0}^{\\infty}(1-x^{2^j})^3.\n\\]",
+      "id": "integer-generating-series",
+      "lean_fragment": "∀ A : PowerSeries ℤ,\n    PowerSeries.constantCoeff A = 1 →\n    A = (1 - PowerSeries.X) ^ 3 * A.subst (PowerSeries.X ^ 2) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The product is taken in \\(\\mathbb{Z}[[x]]\\). For each fixed degree, the coefficient stabilizes in the finite partial products.",
+      "id": "coefficientwise-product",
+      "lean_fragment": "∀ A : PowerSeries ℤ,\n    PowerSeries.constantCoeff A = 1 →\n    A = (1 - PowerSeries.X) ^ 3 * A.subst (PowerSeries.X ^ 2) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let \\(s_2(n)\\) count the ones in the binary expansion of \\(n\\). Set \\(t(n)=1+(s_2(n)\\bmod 2)\\), the Thue–Morse sequence with values one and two listed as OEIS A001285.",
+      "id": "one-two-thue-morse",
+      "lean_fragment": "Int.ofNat (1 + (Nat.digits 2 n).count 1 % 2))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that for every integer \\(n\\ge 0\\),\n\\[\na(3n)\\equiv t(n)\\pmod{3}.\n\\]",
+      "id": "congruence-at-multiples-of-three",
+      "lean_fragment": "∀ n : ℕ,\n      Int.ModEq 3 (PowerSeries.coeff (3 * n) A)\n        (Int.ofNat (1 + (Nat.digits 2 n).count 1 % 2))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-c4928e23a1a5ecaa70b964a4d4bb0ea1014ee32d",
+  "reading": {
+    "en": {
+      "contribution": "The target characterizes the cubed product by its normalized functional equation over the integers and states the congruence at every nonnegative index.",
+      "credit": "Paul D. Hanna proposed the congruence in the Comments section of the cited OEIS entry, whose author line is dated June 20, 2024.",
+      "motivation": "The conjecture ties the residue modulo three of each coefficient at a degree divisible by three to the parity of the binary digit sum of one third of that degree.",
+      "statement": "Define the integers \\(a(n)\\) by\n\\[\nA(x)=\\sum_{n=0}^{\\infty}a(n)x^n=\\prod_{j=0}^{\\infty}(1-x^{2^j})^3.\n\\]\nLet \\(s_2(n)\\) count the ones in the binary expansion of \\(n\\). Set \\(t(n)=1+(s_2(n)\\bmod 2)\\), the Thue–Morse sequence with values one and two listed as OEIS A001285.\n\nProve that for every integer \\(n\\ge 0\\),\n\\[\na(3n)\\equiv t(n)\\pmod{3}.\n\\]",
+      "title": "Hanna’s Thue–Morse congruence for the cubed binary product"
+    },
+    "zh": {
+      "contribution": "冻结命题以常数项为一的整数形式幂级数函数方程刻画立方乘积，并表达对每个非负整数下标提出的同余关系。",
+      "credit": "保罗·D·汉纳在所引 OEIS 条目的评论栏提出这条同余猜想。条目作者栏的日期为二〇二四年六月二十日。",
+      "motivation": "此猜想把次数为三的倍数的系数模三的余数，与该次数除以三所得整数的二进制数位和的奇偶性联系起来。",
+      "statement": "用下式定义整数系数 \\(a(n)\\)：\n\\[\nA(x)=\\sum_{n=0}^{\\infty}a(n)x^n=\\prod_{j=0}^{\\infty}(1-x^{2^j})^3.\n\\]\n令 \\(s_2(n)\\) 为 \\(n\\) 的二进制展开中数字一的个数。设 \\(t(n)=1+(s_2(n)\\bmod 2)\\)，即 OEIS A001285 所列取值为一和二的图厄–莫尔斯数列。\n\n证明对每个整数 \\(n\\ge 0\\)，都有\n\\[\na(3n)\\equiv t(n)\\pmod{3}.\n\\]",
+      "title": "汉纳关于二幂乘积立方的图厄–莫尔斯同余猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-234540-AFD9-HannaThueMorseCongruenceForCubedBinaryProduct",
+  "review_scope": {
+    "boundary_cases": "The constant coefficient is one and the Thue–Morse value at index zero is one. These values therefore agree at the initial degree.",
+    "correspondence": {
+      "conclusion": "The target compares the coefficient at three times the natural index with the Thue–Morse value at the index by integer congruence modulo three.",
+      "correspondence": "Splitting off the first factor gives the equation. At each positive degree the equation uses only coefficients of smaller degrees, so the normalized equation singles out the stabilized product.",
+      "definitions": "The source uses the cubed binary product of integer formal power series and the Thue–Morse sequence beginning with one. The target uses the parity of the count of binary one digits to recover that sequence.",
+      "hypotheses": "The target requires constant coefficient one and the source functional equation, which characterize the cubed product in the integer formal power series ring.",
+      "reviewer": "site-review-clVvL7Rv_-h5Tt3i2DAmtjtcjygS4OizWiDXXfpmSOw",
+      "scope": "The review covers the first conjecture in full, including index zero. The remaining residue classes and exact zero coefficients occur in separate conjectures.",
+      "source_statement": "Hanna’s first conjecture compares the integer coefficient at each degree divisible by three with the one and two Thue–Morse value at one third of that degree."
+    },
+    "dependencies": "The target imports Mathlib for integer formal power series, coefficient extraction, substitution, natural binary digits and integer congruence.",
+    "domains": "The coefficients and both arguments of modular equality are integers. The degree, the queried index and the digit count are natural numbers.",
+    "nonvacuity": "Every coefficient stabilizes in finite partial products, giving a series with constant coefficient one that satisfies the equation. The equation determines that series inductively.",
+    "preparer": "site-publication-c4928e23a1a5ecaa70b964a4d4bb0ea1014ee32d",
+    "reviewer": "site-review-clVvL7Rv_-h5Tt3i2DAmtjtcjygS4OizWiDXXfpmSOw",
+    "source_sha256": "96fb5ef42bbf7155564de3c9cd9a82da8f1fc9efcdcbc4b0bbf21f70a9ce963a",
+    "target_digest": "45e210cf0eb56f63c2243b9d2895b5d64be31a5383adad7ad20d70131562addc"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul D. Hanna"
+    ],
+    "locator": "First conjecture in the Comments section, in its second paragraph. See also the Offset section and the first two equations in the Formula section.",
+    "path": "README.md",
+    "prior_credit": "Paul D. Hanna proposed the congruence in the cited OEIS entry.",
+    "revision": "c4928e23a1a5ecaa70b964a4d4bb0ea1014ee32d",
+    "sha256": "96fb5ef42bbf7155564de3c9cd9a82da8f1fc9efcdcbc4b0bbf21f70a9ce963a"
+  },
+  "source_digest": "96fb5ef42bbf7155564de3c9cd9a82da8f1fc9efcdcbc4b0bbf21f70a9ce963a",
+  "sources": {
+    "README.md": {
+      "sha256": "96fb5ef42bbf7155564de3c9cd9a82da8f1fc9efcdcbc4b0bbf21f70a9ce963a"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ A : PowerSeries ℤ,\n    PowerSeries.constantCoeff A = 1 →\n    A = (1 - PowerSeries.X) ^ 3 * A.subst (PowerSeries.X ^ 2) →\n    ∀ n : ℕ,\n      Int.ModEq 3 (PowerSeries.coeff (3 * n) A)\n        (Int.ofNat (1 + (Nat.digits 2 n).count 1 % 2))\n",
+    "state": "preparing",
+    "target_digest": "45e210cf0eb56f63c2243b9d2895b5d64be31a5383adad7ad20d70131562addc"
+  },
+  "target_id": "proposition"
+}
