@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The factor at index zero is the cube of one minus the indeterminate. The coefficient at degree zero is one because this holds for the constant coefficient of every factor.",
+      "clause": "integer-generating-series",
+      "conclusion": "The two series premises identify the same coefficient sequence as the product in Hanna’s assertion at every degree.",
+      "definitions": "The coefficient at degree n is the source integer at index n. Splitting off the first factor leaves the original product with the indeterminate replaced by its square.",
+      "dependencies": "The formalization uses integer formal power series, coefficient extraction and substitution by the square of the indeterminate from Mathlib.",
+      "hypotheses": "Each factor has constant coefficient one. The product satisfies the second formula of the source with the normalization fixed by its constant term.",
+      "nonvacuity": "The stabilized coefficients of the partial products give an integer formal power series satisfying both Lean premises.",
+      "quantifiers": "The source fixes one series indexed by all natural degrees. The target ranges over every integer formal series satisfying two conditions that together select exactly that series.",
+      "scope_and_credit": "Hanna’s entry supplies the product and the functional equation. The frozen target uses the equation with normalization as their formal characterization.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The finite partial products all have constant coefficient one, including the empty partial product. This is the starting coefficient in the uniqueness argument.",
+      "clause": "coefficientwise-product",
+      "conclusion": "At each positive degree, the equation uses only coefficients with index at most half that degree rounded down. Induction with the prescribed constant coefficient gives uniqueness.",
+      "definitions": "The product denotes the series whose coefficient at each degree is the eventual integer coefficient of the finite partial products.",
+      "dependencies": "The correspondence uses finite partial products, coefficient extraction and formal substitution. The target imports Mathlib for the series operations.",
+      "hypotheses": "The coefficient ring is the integers. Substitution by the square of the indeterminate has zero constant term and is well defined for formal series.",
+      "nonvacuity": "The first nonconstant terms of subsequent factors eventually exceed any fixed degree, so the stabilized series exists and satisfies the equation after the first factor is split off.",
+      "quantifiers": "Stabilization applies separately at every nonnegative degree. Each factor whose first positive term exceeds that degree leaves its coefficient unchanged.",
+      "scope_and_credit": "The coefficientwise reading supplies the formal meaning of the product in Hanna’s first formula and connects it to the second formula.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At zero there are no one digits. The parity is even and the benchmark value is one.",
+      "clause": "one-two-thue-morse",
+      "conclusion": "Even parity gives one and odd parity gives two. These are the values of the Thue–Morse sequence named in the conjecture.",
+      "definitions": "Lean counts digits equal to one in base two, takes the count modulo two, adds one and views the result as an integer.",
+      "dependencies": "The benchmark uses the natural number digit list, list counting, natural remainder and conversion from natural numbers to integers.",
+      "hypotheses": "The digit expansion is in base two for a nonnegative index. Leading zero digits leave the count of ones unchanged.",
+      "nonvacuity": "Every natural number has a finite base two expansion, so the parity construction gives a total integer valued sequence.",
+      "quantifiers": "The binary digit rule supplies a benchmark value for every natural index, including the initial index zero.",
+      "scope_and_credit": "Hanna’s conjecture uses the existing Thue–Morse sequence indexed from zero and identified as A001285 in the cited entry.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At index zero the coefficient and the reference term both equal one. The natural number binder includes this case directly.",
+      "clause": "congruence-at-multiples-of-three",
+      "conclusion": "Integer congruence modulo three compares the indexed coefficient and the Thue–Morse value in the affirmative direction of the conjecture.",
+      "definitions": "The left side uses the integer coefficient at degree three times the index. The right side uses the Thue–Morse value at the index itself.",
+      "dependencies": "The relation is Mathlib integer modular equality. The degree is a natural number and the coefficient belongs to the integer series.",
+      "hypotheses": "The two implications require the normalized source series. Once those premises hold, the claim covers every natural index.",
+      "nonvacuity": "The stabilized product satisfies the series premises, and the index can be zero or any positive integer without further restrictions on it.",
+      "quantifiers": "The final natural number binder ranges over all nonnegative integer indices, including zero, as in the first conjecture.",
+      "scope_and_credit": "Paul D. Hanna posed this assertion in the second paragraph of the Comments section. The following two paragraphs separately pose divisibility and exact zero conjectures.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "462cc0e35d0946f757bdbe21964081fdb20a18bae4795f028dd6194a1b61125f",
+  "repository": "lean4human/L4H-20261211-234540-AFD9-HannaThueMorseCongruenceForCubedBinaryProduct",
+  "reviewer_operation": "site-review-clVvL7Rv_-h5Tt3i2DAmtjtcjygS4OizWiDXXfpmSOw",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The second Comments paragraph poses one universal congruence, the Offset starts at zero and the first two formulas give the product and its functional equation. The frozen manuscript retains the sequence, benchmark, domain and congruence. Equivalence of the stabilized product and the normalized equation accounts for both Lean series premises and preserves the full index range.",
+  "source_digest": "96fb5ef42bbf7155564de3c9cd9a82da8f1fc9efcdcbc4b0bbf21f70a9ce963a",
+  "target_id": "proposition"
+}
