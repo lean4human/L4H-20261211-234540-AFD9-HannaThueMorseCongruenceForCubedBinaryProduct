@@ -24,6 +24,30 @@
           "value": "它由次数除以三所得整数的二进制数位和的奇偶性，确定每个三倍数次数的系数模三的余数。"
         }
       },
+      "review": {
+        "boundary_cases": "The constant coefficient is one and the Thue–Morse value at index zero is one. These values therefore agree at the initial degree.",
+        "correspondence": {
+          "conclusion": "The target compares the coefficient at three times the natural index with the Thue–Morse value at the index by integer congruence modulo three.",
+          "correspondence": "Splitting off the first factor gives the equation. At each positive degree the equation uses only coefficients of smaller degrees, so the normalized equation singles out the stabilized product.",
+          "definitions": "The source uses the cubed binary product of integer formal power series and the Thue–Morse sequence beginning with one. The target uses the parity of the count of binary one digits to recover that sequence.",
+          "hypotheses": "The target requires constant coefficient one and the source functional equation, which characterize the cubed product in the integer formal power series ring.",
+          "reviewer": "site-review-clVvL7Rv_-h5Tt3i2DAmtjtcjygS4OizWiDXXfpmSOw",
+          "scope": "The review covers the first conjecture in full, including index zero. The remaining residue classes and exact zero coefficients occur in separate conjectures.",
+          "source_statement": "Hanna’s first conjecture compares the integer coefficient at each degree divisible by three with the one and two Thue–Morse value at one third of that degree."
+        },
+        "dependencies": "The target imports Mathlib for integer formal power series, coefficient extraction, substitution, natural binary digits and integer congruence.",
+        "domains": "The coefficients and both arguments of modular equality are integers. The degree, the queried index and the digit count are natural numbers.",
+        "evidence": {
+          "audit_sha256": "e8a67435ffb769e0dd825c4ecf6611e2ee404b1a7ebd69aaa4dc455c4829b697",
+          "owner_pull_request": 1,
+          "proposal_sha256": "462cc0e35d0946f757bdbe21964081fdb20a18bae4795f028dd6194a1b61125f"
+        },
+        "nonvacuity": "Every coefficient stabilizes in finite partial products, giving a series with constant coefficient one that satisfies the equation. The equation determines that series inductively.",
+        "preparer": "site-publication-c4928e23a1a5ecaa70b964a4d4bb0ea1014ee32d",
+        "reviewer": "site-review-clVvL7Rv_-h5Tt3i2DAmtjtcjygS4OizWiDXXfpmSOw",
+        "source_sha256": "96fb5ef42bbf7155564de3c9cd9a82da8f1fc9efcdcbc4b0bbf21f70a9ce963a",
+        "target_digest": "45e210cf0eb56f63c2243b9d2895b5d64be31a5383adad7ad20d70131562addc"
+      },
       "source": {
         "authors": [
           "Paul D. Hanna"
@@ -34,7 +58,7 @@
         "revision": "c4928e23a1a5ecaa70b964a4d4bb0ea1014ee32d",
         "sha256": "96fb5ef42bbf7155564de3c9cd9a82da8f1fc9efcdcbc4b0bbf21f70a9ce963a"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "45e210cf0eb56f63c2243b9d2895b5d64be31a5383adad7ad20d70131562addc"
     }
   }
